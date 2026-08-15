@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India 2.0 — My India. My Pride. My Future.</title>
+<meta name="description" content="A cinematic, futuristic Independence Day digital experience. My India. My Pride. My Future. — by Sathish.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LOADER
+     ============================================================ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-chakra-wrap">
+    <div class="loader-ring r1"></div>
+    <div class="loader-ring r2"></div>
+    <div class="loader-ring r3"></div>
+    <svg class="loader-chakra" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2" opacity=".5"/>
+      <circle cx="50" cy="50" r="6" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="2">
+        <!-- 24 spokes -->
+      </g>
+    </svg>
+  </div>
+  <div class="loader-title">INDIA <span class="grad-gold">2.0</span></div>
+  <div class="loader-sub">Loading the vision…</div>
+  <div class="loader-pct"><span id="loader-pct-num">00</span>%</div>
+</div>
+<div class="loader-wave" id="loader-wave"></div>
+
+<!-- custom cursor -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ambient particle field -->
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+<!-- toast -->
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">🇮🇳 INDIA <span>2.0</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#hero">Home</a>
+      <a href="#journey">Our Journey</a>
+      <a href="#vision">Vision</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#creator">Creator</a>
+      <a href="#build-india">Build India</a>
+      <a href="#experience-cta">Experience</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#experience-cta" class="btn btn-gold btn-sm">Enter Experience</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="#hero">Home</a>
+  <a href="#journey">Our Journey</a>
+  <a href="#vision">Vision</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#creator">Creator</a>
+  <a href="#build-india">Build India</a>
+  <a href="#experience-cta">Experience</a>
+</nav>
+
+<main id="top">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-media">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/images/hero-india.jpg">
+      <source src="assets/videos/india-2.0.mp4" type="video/mp4">
+    </video>
+    <img id="hero-fallback-img" src="assets/images/hero-india.jpg" alt="Futuristic India skyline at dawn, glowing Ashoka Chakra above the city" class="hidden">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow-cursor" id="hero-glow"></div>
+
+  <div class="hero-content">
+    <p class="hero-kicker"><span class="dot"></span> Independence Day 2026 · A Digital Experience</p>
+    <h1 class="hero-title">
+      <span class="line"><span>MY INDIA.</span></span>
+      <span class="line"><span class="grad-tri">MY PRIDE.</span></span>
+      <span class="line"><span>MY FUTURE.</span></span>
+    </h1>
+    <p class="hero-sub">Building the India of tomorrow with technology, creativity and courage — one idea at a time.</p>
+    <div class="hero-actions">
+      <a href="#journey" class="btn btn-gold">Explore My Vision →</a>
+      <button class="btn btn-ghost" id="btn-enter-experience">▶ Enter Experience</button>
+    </div>
+    <p class="hero-foot">79 Years of Freedom · One Future</p>
+  </div>
+
+  <button class="scroll-cue" id="scroll-cue" aria-label="Scroll to explore">
+    <span>Scroll to explore</span>
+    <span class="stem"></span>
+  </button>
+
+  <button id="btn-play-video" class="btn btn-gold hidden" style="position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);">▶ Play Experience</button>
+</section>
+
+<!-- ============================================================
+     JOURNEY / STORY SECTION
+     ============================================================ -->
+<section id="journey" class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Cinematic Journey</span>
+      <h2>ONE NATION.<br><span class="grad-tri">ONE JOURNEY.</span> ONE FUTURE.</h2>
+      <p>Five moments from the India 2.0 film — hover or tap a chapter to relive it.</p>
+    </div>
+
+    <div class="story-grid reveal" id="story-grid">
+      <div class="story-card" data-t="0" tabindex="0">
+        <img src="assets/images/hero-india.jpg" alt="The Dawn — sunrise over a futuristic Indian skyline">
+        <span class="num">01</span>
+        <div class="cap"><h3>The Dawn 🌅</h3><p>The beginning of a new vision.</p></div>
+      </div>
+      <div class="story-card" data-t="9" tabindex="0">
+        <img src="assets/images/green-india.jpg" alt="Green India — solar rooftops and forested skyscrapers">
+        <span class="num">02</span>
+        <div class="cap"><h3>Green India 🌱</h3><p>Growth that respects nature.</p></div>
+      </div>
+      <div class="story-card" data-t="20" tabindex="0">
+        <img src="assets/images/digital-india.jpg" alt="Digital India — glowing AI-powered smart city at night">
+        <span class="num">03</span>
+        <div class="cap"><h3>Digital India 🤖</h3><p>Technology that connects possibility.</p></div>
+      </div>
+      <div class="story-card" data-t="30" tabindex="0">
+        <img src="assets/images/growing-india.jpg" alt="Growing India — high-speed rail and rising towers">
+        <span class="num">04</span>
+        <div class="cap"><h3>Growing India 🚀</h3><p>Progress powered by young minds.</p></div>
+      </div>
+      <div class="story-card" data-t="40" tabindex="0">
+        <img src="assets/images/independence-final.jpg" alt="Independent India — tricolour flag flying over a golden city">
+        <span class="num">05</span>
+        <div class="cap"><h3>Independent India 🇮🇳</h3><p>Freedom, unity and an infinite future.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAST / PRESENT / FUTURE
+     ============================================================ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">India Through My Eyes</span>
+      <h2>PAST. PRESENT. <span class="grad-gold">FUTURE.</span></h2>
+    </div>
+  </div>
+  <div class="ppf">
+    <div class="ppf-panel reveal">
+      <img src="assets/images/hero-india.jpg" alt="">
+      <div class="ppf-inner">
+        <span class="ppf-tag">Past</span>
+        <h3>From the courage that won freedom…</h3>
+        <p>A generation that gave everything so the next could dream freely.</p>
+      </div>
+    </div>
+    <div class="ppf-panel reveal">
+      <img src="assets/images/digital-india.jpg" alt="">
+      <div class="ppf-inner">
+        <span class="ppf-tag">Present</span>
+        <h3>From progress powered by millions…</h3>
+        <p>Cities, classrooms and code — built by hands that refuse to stop.</p>
+      </div>
+    </div>
+    <div class="ppf-panel reveal">
+      <img src="assets/images/growing-india.jpg" alt="">
+      <div class="ppf-inner">
+        <span class="ppf-tag">Future</span>
+        <h3>To a future shaped by our generation.</h3>
+        <p>AI, robotics, sustainability and space — ours to build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISION FOR INDIA
+     ============================================================ -->
+<section id="vision" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">My Vision For India</span>
+      <h2>Six ideas worth <span class="grad-gold">building.</span></h2>
+      <p>Not a promise — a direction. What a future India could look and feel like.</p>
+    </div>
+
+    <div class="vision-grid" id="vision-grid">
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="brain-circuit"></div>
+        <h3>AI for Education</h3>
+        <p>Personalised learning that adapts to every student, in every language, everywhere.</p>
+      </article>
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="leaf"></div>
+        <h3>Green Technology</h3>
+        <p>Renewable-first infrastructure that grows with nature, not against it.</p>
+      </article>
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="building-2"></div>
+        <h3>Smart Cities</h3>
+        <p>Urban spaces that sense, respond and serve the people living in them.</p>
+      </article>
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="stethoscope"></div>
+        <h3>Digital Healthcare</h3>
+        <p>Diagnosis and care that reach the last village as fast as the first city.</p>
+      </article>
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="rocket"></div>
+        <h3>Space &amp; Innovation</h3>
+        <p>A nation that builds its own path to orbit — and beyond.</p>
+      </article>
+      <article class="vision-card glass reveal">
+        <div class="vision-icon" data-lucide="cog"></div>
+        <h3>Robotics &amp; Automation</h3>
+        <p>Machines that take on the hard labour, so people can take on the hard ideas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INDIA 2047
+     ============================================================ -->
+<section class="section section-alt y2047">
+  <img src="assets/images/india-vision.jpg" alt="" class="y2047-bg" aria-hidden="true">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Road to 2047</span>
+      <h2>What could India look like <span class="grad-gold">in 2047?</span></h2>
+    </div>
+
+    <div class="y2047-band">
+      <span>2026</span><span>2047</span>
+    </div>
+    <div class="y2047-line"><div class="fill" id="y2047-fill"></div></div>
+
+    <div class="y2047-grid" id="y2047-grid">
+      <div class="y2047-stat glass reveal"><span class="label">Education</span><div class="num" data-target="95">0</div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Technology</span><div class="num" data-target="88">0</div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Environment</span><div class="num" data-target="80">0</div><div class="bar"><i data-w="80"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Healthcare</span><div class="num" data-target="90">0</div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Space</span><div class="num" data-target="70">0</div><div class="bar"><i data-w="70"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Manufacturing</span><div class="num" data-target="85">0</div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">AI</span><div class="num" data-target="92">0</div><div class="bar"><i data-w="92"></i></div></div>
+      <div class="y2047-stat glass reveal"><span class="label">Youth</span><div class="num" data-target="100">0</div><div class="bar"><i data-w="100"></i></div></div>
+    </div>
+
+    <p class="y2047-msg reveal">"India's future isn't waiting for us.<br><span class="grad-gold">We're building it.</span>"</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE
+     ============================================================ -->
+<section id="timeline" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">79 Years, One Direction</span>
+      <h2>The <span class="grad-gold">timeline</span> of a nation.</h2>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline">
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">1947</div><div class="tl-label">Independence</div><p class="tl-desc">A nation begins writing its own story.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">1950</div><div class="tl-label">Republic</div><p class="tl-desc">A constitution, and a promise to every citizen.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">1969</div><div class="tl-label">Space Journey</div><p class="tl-desc">Looking up, and building the means to reach it.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">1991</div><div class="tl-label">Economic Transformation</div><p class="tl-desc">Opening up, and betting on its own people.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">2000s</div><div class="tl-label">Digital Transformation</div><p class="tl-desc">Connectivity reaches every corner of the country.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">2026</div><div class="tl-label">AI &amp; Innovation</div><p class="tl-desc">A new generation starts building with new tools.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><div class="tl-year">2047</div><div class="tl-label">The Future We Build</div><p class="tl-desc">100 years of independence — and just getting started.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CREATOR
+     ============================================================ -->
+<section id="creator" class="section section-alt">
+  <div class="container">
+    <div class="creator">
+      <div class="creator-portrait reveal-scale">
+        <!-- Replace this block's contents with <img src="assets/images/sathish.jpg" alt="Portrait of Sathish"> once you add your photo -->
+        <div class="creator-frame creator-frame-placeholder" id="creator-photo">
+          <span class="creator-monogram" id="creator-monogram">S</span>
+        </div>
+        <div class="creator-orbit-icon o1" data-lucide="cpu"></div>
+        <div class="creator-orbit-icon o2" data-lucide="sparkles"></div>
+        <div class="creator-orbit-icon o3" data-lucide="code-2"></div>
+      </div>
+      <div class="creator-text reveal">
+        <span class="eyebrow">From a Student, to a Creator</span>
+        <h3 id="creator-name">SATHISH</h3>
+        <p class="creator-role" id="creator-role">Student · Developer · AI Enthusiast · Creator</p>
+        <p class="bio" id="creator-bio">"I believe technology isn't just about building software. It is about building possibilities."</p>
+        <div class="creator-stats">
+          <div class="cstat"><div class="num" data-target="12">0</div><div class="label">Projects</div></div>
+          <div class="cstat"><div class="num" data-target="12">0</div><div class="label">Technologies</div></div>
+          <div class="cstat"><div class="num" data-target="30">0</div><div class="label">Ideas</div></div>
+          <div class="cstat"><div class="num" data-target="1">0</div><div class="label">Dream</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECT SHOWCASE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Project Showcase</span>
+      <h2>Ideas become real <span class="grad-gold">when we build them.</span></h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="showcase-track" id="showcase-track">
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="brain-circuit"></div>
+        <div class="pcard-body">
+          <h3>AI Projects</h3>
+          <p>Machine-learning experiments turned into real, usable tools.</p>
+          <div class="pcard-tags"><span>Python</span><span>ML</span><span>APIs</span></div>
+        </div>
+      </article>
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="bot"></div>
+        <div class="pcard-body">
+          <h3>Robotics</h3>
+          <p>Small automated systems built to solve everyday problems.</p>
+          <div class="pcard-tags"><span>Arduino</span><span>Sensors</span><span>C++</span></div>
+        </div>
+      </article>
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="globe"></div>
+        <div class="pcard-body">
+          <h3>Web Applications</h3>
+          <p>Interfaces and experiences designed to feel effortless.</p>
+          <div class="pcard-tags"><span>JavaScript</span><span>UI/UX</span><span>GSAP</span></div>
+        </div>
+      </article>
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="wifi"></div>
+        <div class="pcard-body">
+          <h3>IoT</h3>
+          <p>Connected devices that quietly make daily life smarter.</p>
+          <div class="pcard-tags"><span>ESP32</span><span>MQTT</span><span>Cloud</span></div>
+        </div>
+      </article>
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="recycle"></div>
+        <div class="pcard-body">
+          <h3>Sustainability</h3>
+          <p>Projects built around one question: does this help the planet too?</p>
+          <div class="pcard-tags"><span>Green Tech</span><span>Design</span></div>
+        </div>
+      </article>
+      <article class="pcard glass">
+        <div class="pcard-media" data-lucide="workflow"></div>
+        <div class="pcard-body">
+          <h3>Automation</h3>
+          <p>Removing the repetitive, so there's more time for the creative.</p>
+          <div class="pcard-tags"><span>Scripts</span><span>Workflows</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUILD INDIA — GENERATOR
+     ============================================================ -->
+<section id="build-india" class="section section-alt">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Your Turn</span>
+      <h2>What will <span class="grad-gold">you</span> build for India?</h2>
+      <p>Fill this in, and we'll turn it into a small vision card you can keep, download or share.</p>
+    </div>
+
+    <div class="build-wrap">
+      <form class="build-form glass" id="build-form">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" type="text" placeholder="e.g. Sathish" required maxlength="40">
+        </div>
+        <div class="field">
+          <label for="f-dream">Dream</label>
+          <input id="f-dream" type="text" placeholder="e.g. Build AI robots" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="f-skill">Skill</label>
+          <select id="f-skill">
+            <option>Artificial Intelligence</option>
+            <option>Robotics</option>
+            <option>Software Development</option>
+            <option>Design</option>
+            <option>Sustainability</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Entrepreneurship</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-contribution">Contribution</label>
+          <select id="f-contribution">
+            <option>Technology</option>
+            <option>Education</option>
+            <option>Environment</option>
+            <option>Healthcare</option>
+            <option>Community</option>
+            <option>Innovation</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:8px;">Generate My India Vision ✨</button>
+      </form>
+
+      <div class="vision-card-output glass" id="vco">
+        <div class="vco-empty" id="vco-empty">
+          <svg class="vco-chakra" viewBox="0 0 100 100" fill="none" style="margin-inline:auto;">
+            <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="2" opacity=".5"/>
+            <circle cx="50" cy="50" r="5" fill="currentColor"/>
+          </svg>
+          Your vision card will appear here.
+        </div>
+        <div id="vco-content" class="hidden">
+          <p class="vco-flag">🇮🇳 India 2.0</p>
+          <h3 class="vco-name" id="vco-name">—</h3>
+          <p class="vco-headline" id="vco-headline">—</p>
+          <div class="vco-tags" id="vco-tags"></div>
+          <div class="vco-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-download-card">Download Card</button>
+            <button class="btn btn-ghost btn-sm" id="btn-share-card">Share</button>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-card">Copy Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INDEPENDENCE EXPERIENCE CTA
+     ============================================================ -->
+<section id="experience-cta" class="section">
+  <div class="container">
+    <div class="exp-cta reveal-scale">
+      <span class="eyebrow" style="justify-content:center;">One Moment, Fully Cinematic</span>
+      <h2>Press to unfold freedom 🇮🇳</h2>
+      <p>A full-screen moment — turn your sound up if you like.</p>
+      <button class="btn btn-gold" id="btn-unfold">Press to Unfold Freedom</button>
+    </div>
+  </div>
+</section>
+
+<!-- fullscreen experience overlay -->
+<div id="experience-overlay" role="dialog" aria-modal="true" aria-label="Independence experience">
+  <button class="exp-close" id="exp-close" aria-label="Close experience">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="exp-wave" id="exp-wave"></div>
+  <svg class="exp-chakra-big" id="exp-chakra" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+    <circle cx="50" cy="50" r="4" fill="currentColor"/>
+  </svg>
+  <p class="exp-text" id="exp-text-1">FREEDOM GAVE US A FUTURE.</p>
+</div>
+
+<!-- ============================================================
+     YOUTH MESSAGE
+     ============================================================ -->
+<section class="section section-alt youth">
+  <div class="container">
+    <h2 class="reveal">THE FUTURE IS NOT SOMEWHERE WE GO.</h2>
+    <h2 class="reveal grad-gold">IT IS SOMETHING WE BUILD.</h2>
+    <ul class="youth-list reveal">
+      <li>For every student learning after class.</li>
+      <li>For every developer writing their first line of code.</li>
+      <li>For every engineer building a prototype.</li>
+      <li>For every worker creating something with their hands.</li>
+      <li>For every young dreamer who refuses to give up.</li>
+    </ul>
+    <p class="youth-final reveal"><b>Your idea matters.</b><br><b>Your work matters.</b><br><b>Your future matters.</b></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     STUDENTS / PROFESSIONALS / WORKERS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="people-grid">
+      <div class="people-card glass reveal"><div class="ic">🎓</div><h3>Students</h3><p>Learn. Experiment. Build.</p></div>
+      <div class="people-card glass reveal"><div class="ic">💼</div><h3>Professionals &amp; Employers</h3><p>Innovation begins with people who dare to solve problems.</p></div>
+      <div class="people-card glass reveal"><div class="ic">🛠️</div><h3>Workers &amp; Creators</h3><p>Every contribution helps build a stronger tomorrow.</p></div>
+    </div>
+    <p class="people-final reveal">India grows when every generation builds together.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOCIAL SHARE
+     ============================================================ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="social-wrap">
+      <div class="reveal">
+        <span class="eyebrow">Take the Vision With You</span>
+        <h2 style="margin-top:.6em;font-size:clamp(1.6rem,3.6vw,2.4rem);">Share it forward.</h2>
+        <div class="social-links">
+          <a href="#" class="btn btn-ghost btn-sm" id="share-instagram">Instagram</a>
+          <a href="#" class="btn btn-ghost btn-sm" id="share-linkedin">LinkedIn</a>
+          <a href="#" class="btn btn-ghost btn-sm" id="share-whatsapp">WhatsApp</a>
+          <button class="btn btn-ghost btn-sm" id="share-copy">Copy Link</button>
+        </div>
+      </div>
+      <div class="caption-box glass reveal">
+        <p id="caption-text">"This Independence Day, I didn't just want to post a flag. I wanted to build something.<br><br>🇮🇳 India 2.0 — My India. My Pride. My Future."</p>
+        <p class="hashtags" id="hashtag-text">#India2point0 #IndependenceDay2026 #DigitalIndia #MyIndiaMyPride #BuildIndia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FINAL CINEMATIC SECTION
+     ============================================================ -->
+<section id="final">
+  <img src="assets/images/independence-final.jpg" alt="Glowing Ashoka Chakra over a futuristic tricolour city, celebrating Independence Day">
+  <div class="overlay"></div>
+  <div class="final-content reveal-scale">
+    <h2>ONE NATION.<br>ONE VISION.<br><span class="grad-tri">ONE FUTURE.</span></h2>
+    <p class="happy">Happy Independence Day 🇮🇳</p>
+    <p class="years">79 Years of Freedom</p>
+    <button class="btn btn-gold" id="btn-replay">Replay the Experience</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container footer-top">
+    <div class="logo">INDIA <span class="grad-gold">2.0</span> 🇮🇳</div>
+    <p class="tag1">My India. My Pride. My Future.</p>
+    <p class="tag2">Built with curiosity, creativity and technology.</p>
+    <p class="footer-dev">Developed by <b id="footer-dev-name">Sathish</b></p>
+    <div class="footer-line"></div>
+    <p class="footer-bottom">
+      <span>© 2026 India 2.0 · Independence Day Digital Experience</span>
+    </p>
+  </div>
+</footer>
+
+<!-- secret Easter-egg animation layer -->
+<div id="secret-layer" aria-hidden="true"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
